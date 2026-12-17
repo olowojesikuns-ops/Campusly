@@ -14,9 +14,8 @@ import { ProfileView } from "@/components/ProfileView";
 import { SettingsView } from "@/components/SettingsView";
 
 export default function HomePage() {
-  const { currentUser } = useApp();
-  const [showAuth, setShowAuth] = useState(false);
-  const [activeTab, setActiveTab] = useState("feed");
+  const { currentUser, setShowAuthModal } = useApp();
+    const [activeTab, setActiveTab] = useState("feed");
 
   // 1. LOGGED-OUT VIEW: Real Landing Page
   if (!currentUser) {
@@ -32,13 +31,13 @@ export default function HomePage() {
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setShowAuth(true)}
+              onClick={() => setShowAuthModal(true)}
               className="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white transition"
             >
               Sign In
             </button>
             <button
-              onClick={() => setShowAuth(true)}
+              onClick={() => setShowAuthModal(true)}
               className="px-5 py-2 text-sm font-semibold rounded-full bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition"
             >
               Get Started
@@ -61,13 +60,13 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <button
-              onClick={() => setShowAuth(true)}
+              onClick={() => setShowAuthModal(true)}
               className="px-8 py-3.5 rounded-full bg-emerald-500 text-slate-950 font-semibold text-base hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20"
             >
               Create Free Account
             </button>
             <button
-              onClick={() => setShowAuth(true)}
+              onClick={() => setShowAuthModal(true)}
               className="px-8 py-3.5 rounded-full border border-white/15 bg-white/5 text-white font-semibold text-base hover:bg-white/10 transition"
             >
               Sign In to Campusly
@@ -116,7 +115,7 @@ export default function HomePage() {
         </footer>
 
         {/* Existing AuthModal */}
-        {showAuth && <AuthModal />}
+        <AuthModal />
       </div>
     );
   }
