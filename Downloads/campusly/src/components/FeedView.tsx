@@ -14,7 +14,7 @@ export function FeedView() {
     if (feedTab === "following") {
       return (
         currentUser.following.includes(p.authorId) ||
-        currentUser.followingUniversities.includes(p.universityId) ||
+        currentUser?.followingUniversities.includes(p.universityId) ||
         p.authorId === currentUser.id
       );
     }

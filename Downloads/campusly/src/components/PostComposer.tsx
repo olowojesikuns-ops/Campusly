@@ -12,7 +12,7 @@ export function PostComposer({ onClose }: { onClose?: () => void }) {
   const [mediaUrl, setMediaUrl] = useState("");
   const [mediaType, setMediaType] = useState<"image" | "video">("image");
   const [showMediaInput, setShowMediaInput] = useState(false);
-  const [uniId, setUniId] = useState(currentUser.universityId);
+  const [uniId, setUniId] = useState(currentUser?.universityId || "");
   const [deptName, setDeptName] = useState(currentUser.departmentName);
   const [level, setLevel] = useState<AcademicLevel>(currentUser.academicLevel);
 
