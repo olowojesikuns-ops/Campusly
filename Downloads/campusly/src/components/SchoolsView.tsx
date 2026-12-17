@@ -35,7 +35,7 @@ export function SchoolsView() {
   const selectedUni = universities.find((u) => u.id === selectedUniversityId);
 
   if (selectedUni) {
-    const isFollowing = currentUser.followingUniversities.includes(selectedUni.id);
+    const isFollowing = currentUser?.followingUniversities.includes(selectedUni.id);
     const uniPosts = posts.filter((p) => {
       if (p.universityId !== selectedUni.id) return false;
       if (selectedFaculty !== "All" && p.facultyName !== selectedFaculty) return false;
@@ -277,7 +277,7 @@ export function SchoolsView() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {filteredUnis.map((uni) => {
-          const isFollowing = currentUser.followingUniversities.includes(uni.id);
+          const isFollowing = currentUser?.followingUniversities.includes(uni.id);
           return (
             <div
               key={uni.id}

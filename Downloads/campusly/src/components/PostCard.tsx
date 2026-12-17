@@ -41,10 +41,10 @@ export function PostCard({ post }: { post: Post }) {
   const [reported, setReported] = useState(false);
 
   const author = users.find((u) => u.id === post.authorId) || users[0];
-  const isLiked = post.likes.includes(currentUser.id);
-  const isReposted = post.reposts.includes(currentUser.id);
+  const isLiked = post.likes.includes(currentUser?.id);
+  const isReposted = post.reposts.includes(currentUser?.id);
   const isBookmarked = bookmarkedPosts.includes(post.id);
-  const isOwner = post.authorId === currentUser.id;
+  const isOwner = post.authorId === currentUser?.id;
 
   const handleShare = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

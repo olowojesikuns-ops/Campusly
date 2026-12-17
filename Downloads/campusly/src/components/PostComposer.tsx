@@ -13,8 +13,8 @@ export function PostComposer({ onClose }: { onClose?: () => void }) {
   const [mediaType, setMediaType] = useState<"image" | "video">("image");
   const [showMediaInput, setShowMediaInput] = useState(false);
   const [uniId, setUniId] = useState(currentUser?.universityId || "");
-  const [deptName, setDeptName] = useState(currentUser.departmentName);
-  const [level, setLevel] = useState<AcademicLevel>(currentUser.academicLevel);
+  const [deptName, setDeptName] = useState(currentUser?.departmentName);
+  const [level, setLevel] = useState<AcademicLevel>(currentUser?.academicLevel);
 
   const selectedUni = universities.find((u) => u.id === uniId) || universities[0];
 
@@ -26,7 +26,7 @@ export function PostComposer({ onClose }: { onClose?: () => void }) {
       mediaUrl: mediaUrl.trim() || undefined,
       mediaType: mediaUrl.trim() ? mediaType : undefined,
       universityId: uniId,
-      facultyName: currentUser.facultyName,
+      facultyName: currentUser?.facultyName,
       departmentName: deptName,
       academicLevel: level,
     });
@@ -43,8 +43,8 @@ export function PostComposer({ onClose }: { onClose?: () => void }) {
     >
       <div className="flex gap-3">
         <img
-          src={currentUser.avatarUrl}
-          alt={currentUser.fullName}
+          src={currentUser?.avatarUrl}
+          alt={currentUser?.fullName}
           className="h-10 w-10 rounded-full border border-slate-700 bg-slate-800 object-cover"
         />
         <div className="flex-1 space-y-3">

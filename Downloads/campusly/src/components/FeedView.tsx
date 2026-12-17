@@ -13,9 +13,9 @@ export function FeedView() {
   const filteredPosts = [...posts].filter((p) => {
     if (feedTab === "following") {
       return (
-        currentUser.following.includes(p.authorId) ||
+        currentUser?.following.includes(p.authorId) ||
         currentUser?.followingUniversities.includes(p.universityId) ||
-        p.authorId === currentUser.id
+        p.authorId === currentUser?.id
       );
     }
     return true;

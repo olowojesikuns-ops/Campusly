@@ -11,12 +11,12 @@ export function ProfileView() {
   const { currentUser, posts, updateProfile } = useApp();
   const [tab, setTab] = useState<"posts" | "replies" | "media" | "likes">("posts");
   const [editing, setEditing] = useState(false);
-  const [bio, setBio] = useState(currentUser.bio);
-  const [level, setLevel] = useState<AcademicLevel>(currentUser.academicLevel);
+  const [bio, setBio] = useState(currentUser?.bio);
+  const [level, setLevel] = useState<AcademicLevel>(currentUser?.academicLevel);
 
-  const myPosts = posts.filter((p) => p.authorId === currentUser.id);
+  const myPosts = posts.filter((p) => p.authorId === currentUser?.id);
   const mediaPosts = myPosts.filter((p) => Boolean(p.mediaUrl));
-  const likedPosts = posts.filter((p) => p.likes.includes(currentUser.id));
+  const likedPosts = posts.filter((p) => p.likes.includes(currentUser?.id));
 
   return (
     <div className="space-y-4">
@@ -25,8 +25,8 @@ export function ProfileView() {
         <div className="px-5 pb-5">
           <div className="-mt-10 flex items-end justify-between">
             <img
-              src={currentUser.avatarUrl}
-              alt={currentUser.fullName}
+              src={currentUser?.avatarUrl}
+              alt={currentUser?.fullName}
               className="h-20 w-20 rounded-full border-4 border-[#0B1221] bg-slate-800"
             />
             <button
@@ -39,13 +39,13 @@ export function ProfileView() {
 
           <div className="mt-3">
             <div className="flex items-center gap-1.5">
-              <h2 className="text-xl font-bold text-white">{currentUser.fullName}</h2>
-              {currentUser.isVerified && <BadgeCheck className="h-5 w-5 text-[#1D9BF0]" />}
+              <h2 className="text-xl font-bold text-white">{currentUser?.fullName}</h2>
+              {currentUser?.isVerified && <BadgeCheck className="h-5 w-5 text-[#1D9BF0]" />}
             </div>
-            <p className="text-xs text-slate-400">@{currentUser.username}</p>
+            <p className="text-xs text-slate-400">@{currentUser?.username}</p>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-blue-300">
               <GraduationCap className="h-4 w-4 text-[#1D9BF0]" />
-              {currentUser.universityName} · {currentUser.departmentName} · {currentUser.academicLevel}
+              {currentUser?.universityName} · {currentUser?.departmentName} · {currentUser?.academicLevel}
             </p>
 
             {editing ? (
@@ -80,15 +80,15 @@ export function ProfileView() {
                 </div>
               </div>
             ) : (
-              <p className="mt-2 text-sm text-slate-200">{currentUser.bio}</p>
+              <p className="mt-2 text-sm text-slate-200">{currentUser?.bio}</p>
             )}
 
             <div className="mt-3 flex gap-4 text-xs text-slate-400">
               <span>
-                <strong className="text-white">{currentUser.following.length}</strong> Following
+                <strong className="text-white">{currentUser?.following.length}</strong> Following
               </span>
               <span>
-                <strong className="text-white">{currentUser.followers.length}</strong> Followers
+                <strong className="text-white">{currentUser?.followers.length}</strong> Followers
               </span>
             </div>
           </div>

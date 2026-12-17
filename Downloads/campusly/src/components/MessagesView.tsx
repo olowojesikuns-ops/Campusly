@@ -6,7 +6,7 @@ import { useApp } from "@/context/AppContext";
 
 export function MessagesView() {
   const { users, currentUser, messages, sendMessage } = useApp();
-  const peers = users.filter((u) => u.id !== currentUser.id);
+  const peers = users.filter((u) => u.id !== currentUser?.id);
   const [selectedId, setSelectedId] = useState(peers[0]?.id || "");
   const [text, setText] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -15,8 +15,8 @@ export function MessagesView() {
   const selectedPeer = users.find((u) => u.id === selectedId);
   const thread = messages.filter(
     (m) =>
-      (m.senderId === currentUser.id && m.receiverId === selectedId) ||
-      (m.senderId === selectedId && m.receiverId === currentUser.id)
+      (m.senderId === currentUser?.id && m.receiverId === selectedId) ||
+      (m.senderId === selectedId && m.receiverId === currentUser?.id)
   );
 
   const handleSend = (e: React.FormEvent) => {
@@ -69,7 +69,7 @@ export function MessagesView() {
             </div>
           ) : (
             thread.map((msg) => {
-              const mine = msg.senderId === currentUser.id;
+              const mine = msg.senderId === currentUser?.id;
               return (
                 <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div
